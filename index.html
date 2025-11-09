@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TrashLens — AI Waste Classifier</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- TensorFlow + Teachable Machine -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <main class="app">
+    <header class="app-header fade-in">
+      <h1>♻️ TrashLens</h1>
+      <p class="tagline">AI-powered waste classifier with real-time insights</p>
+      <div id="modelStatus" class="status">Loading Model...</div>
+    </header>
+
+    <section class="grid">
+      <div class="card upload-card glass fade-in">
+        <h2>Upload Image</h2>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <label for="fileInput" class="btn primary">Choose Image</label>
+
+        <div class="preview-wrap">
+          <img id="preview" alt="Preview" />
+          <div id="previewEmpty">No image selected</div>
+        </div>
+
+        <div class="actions">
+          <button id="predictBtn" class="btn glow">Predict</button>
+          <button id="clearBtn" class="btn ghost">Clear</button>
+        </div>
+
+        <div class="slider">
+          <label for="confRange">Confidence Threshold: <span id="confVal">0.15</span></label>
+          <input id="confRange" type="range" min="0" max="100" value="15">
+        </div>
+      </div>
+
+      <div class="card result-card glass fade-in">
+        <h2>Results</h2>
+        <div id="topResult" class="top-result">
+          <div class="label">—</div>
+          <div class="confidence">—</div>
+        </div>
+
+        <div id="riskBox" class="risk-box">Risk: —</div>
+
+        <div class="chart-container">
+          <canvas id="resultChart" width="350" height="200" class="chart fade-in"></canvas>
+          <div id="chartLegend" class="chart-legend"></div>
+        </div>
+
+        <ul id="predList" class="pred-list fade-in"></ul>
+      </div>
+    </section>
+
+    <footer class="app-foot fade-in">
+      <small>© 2025 TrashLens • AI Waste Classifier Dashboard</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

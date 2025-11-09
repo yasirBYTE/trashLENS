@@ -1,0 +1,209 @@
+:root {
+  --bg1: #0a0f1f;
+  --bg2: #1e293b;
+  --accent: #00f5a0;
+  --accent2: #00d9f5;
+  --danger: #ef4444;
+  --ok: #10b981;
+  --recycle: #22c55e;
+  --text: #f8fafc;
+  --glass: rgba(255, 255, 255, 0.1);
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: radial-gradient(circle at 25% 25%, #1a1f2b, #0a0f1f 70%);
+  overflow-x: hidden;
+}
+
+canvas#bgCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+.app {
+  position: relative;
+  z-index: 10;
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.app-header h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(0,255,200,0.3);
+}
+.tagline {
+  color: #a1a1aa;
+  font-weight: 300;
+}
+
+.grid {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.card {
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
+
+.preview-wrap {
+  height: 260px;
+  border: 2px dashed rgba(255,255,255,0.2);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.preview-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  animation: fadeIn 0.6s ease;
+}
+#previewEmpty {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn.primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #000;
+}
+.btn.glow {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 15px var(--accent);
+  color: #000;
+}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--text);
+}
+
+.slider { margin-top: 14px; }
+input[type="range"] { width: 100%; }
+
+.pred-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+.pred-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 6px 0;
+  animation: slideIn 0.5s ease;
+}
+.pred-list .bar {
+  flex: 1;
+  height: 8px;
+  margin: 0 10px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.pred-list .bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.8s ease;
+}
+
+.chart-container {
+  position: relative;
+  text-align: center;
+  margin: 16px 0;
+}
+canvas.chart {
+  animation: fadeIn 1.2s ease forwards;
+}
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.chart-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #d1d5db;
+}
+.chart-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.risk-box {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+.risk-box.hazard { background: rgba(239,68,68,0.2); color: var(--danger); }
+.risk-box.recycle { background: rgba(34,197,94,0.2); color: var(--recycle); }
+.risk-box.ok { background: rgba(16,185,129,0.2); color: var(--ok); }
+.risk-box.unknown { background: rgba(148,163,184,0.2); color: #94a3b8; }
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-15px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 20px;
+}
